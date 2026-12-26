@@ -25,6 +25,23 @@ Sparkle icons, cream backgrounds and rows of three cards are fine when they have
 
 > By **Dhiran Reddy**.
 
+## Before and after
+
+![Atlas landing page. Before: cream background, a sparkle pill and a large italic serif headline. After: a plain headline above an answer shown next to the file it came from.](examples/before-after.png)
+
+The landing page of [Atlas](https://atlas.dhiranreddy.cyou), my app for asking questions about your own documents.
+
+- **Taken out:** the cream background, sparkle pill, italic headline line, arrows on buttons, tiny capital labels, and the word "quiet" used all over the page.
+- **The idea put in:** Atlas names the files behind every answer, so the page shows an answer beside its source. Highlighter yellow is the only accent.
+- **Kept on purpose:** the numbers in "How it works", because those steps happen in order.
+
+<details>
+<summary>The same page on a phone</summary>
+
+![Atlas on a phone. Before: the menu and the demo are cut off at the edge. After: everything fits.](examples/before-after-phone.png)
+
+</details>
+
 ## What it covers
 
 | Area | Included |
