@@ -88,7 +88,9 @@ It cannot invent what makes a product special. Without a real photo, fact or sto
 [Premium Interactions](https://github.com/DhiranReddy/premium-interactions) ·
 [Immersive Storefront](https://github.com/DhiranReddy/immersive-storefront) ·
 [Design Translator](https://github.com/DhiranReddy/design-translator) ·
-[SEO Launch](https://github.com/DhiranReddy/seo-launch)
+[SEO Launch](https://github.com/DhiranReddy/seo-launch) ·
+[Site Motion](https://github.com/DhiranReddy/site-motion) ·
+[UI Library Picker](https://github.com/DhiranReddy/ui-library-picker)
 
 ## License
 
