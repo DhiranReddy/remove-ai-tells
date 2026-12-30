@@ -1,6 +1,6 @@
 ---
 name: remove-ai-tells
-description: Find and replace the design habits that make a page, dashboard or app screen look AI-generated. Use for "looks like ChatGPT made it", AI slop, a vibe-coded dashboard, generic landing pages or a premium hero.
+description: Find and replace the design habits that make a page, dashboard or phone app look AI-generated. Use for "looks like ChatGPT made it", AI slop, a vibe-coded app or dashboard, generic landing pages or a premium hero.
 ---
 
 # Remove AI tells
@@ -12,7 +12,7 @@ For small faults in a design that should stay as it is, use a polish pass instea
 ## Workflow
 
 1. **Look at the rendered page** at phone and desktop width, and read the code. Note the brand, the audience, and what the page must get people to do.
-2. **Audit** against the list below. For a dashboard or app screen, use its own section further down as well. For each tell found, decide: keep, change or remove. Keep it if you can say what it does for this page. "It looks nice" is not a reason.
+2. **Audit** against the list below. For a dashboard or a phone app, use its own section further down as well. For each tell found, decide: keep, change or remove. Keep it if you can say what it does for this page. "It looks nice" is not a reason.
 3. **Judge the cluster, not single items.** One or two tells mean nothing. Six or more in one screen is why the page feels generated.
 4. **Find the idea** (see below) before changing anything visual.
 5. **Change** the page through its own design tokens and components. Keep facts, prices, links and working features the same.
@@ -113,6 +113,79 @@ Use a solid colour for `--line` here, since a see-through one looks darker where
 - **Losing the main action.** If "New item" is what people do most, it stays the strongest button on the screen.
 - **Stopping at the look.** Even gaps do not fix a screen that is hard to use. Do the main task yourself before and after, and check empty, loading, error and very long content.
 - **New typing mistakes.** Compare every label with the original.
+
+## Phone apps
+
+For native apps and for websites used like apps. Take the last section's order of work too: structure first, looks after.
+
+| Tell | Instead |
+|---|---|
+| "User Name 3", lorem ipsum, grey circles for faces | Believable content while designing: long and short names, real places, a missing photo. Use only photos you may use. Mark samples as samples, and never pass them off as real users or reviews |
+| Purple first, layout later | Get every screen right in black, white and grey. Then add one accent, for the main action and for what is selected |
+| "Unlock Your Ultimate Tennis Journey Today" | A title short enough for one line that says what is on the screen, such as "Who's playing?" |
+| "Discover Nearby Players" under an icon | One or two words: "Players", "Courts" |
+| A line under every row, heading and column | Space. Keep a line only where rows are hard to tell apart |
+| Long names running under a button | The name wraps and the button keeps its size. Test with the longest name you can find |
+| Text on a colourful gradient | A plain surface, or a photo with a soft dark fade behind the words |
+| A different card on every screen | One card: same corners, padding and background, built once and reused |
+| Photos in circles, squares and wide boxes in one list | One shape for each kind of picture, cropped around the subject |
+| A status bar in a different colour from the screen | The screen's own background runs up behind it, and the clock stays readable |
+| The keyboard covers the button | The button moves up with the keyboard, or sits right after the last field |
+| Settings as one long list | Groups of 3 to 6 with a short heading. Delete account sits alone at the end |
+| 2026-12-19T15:04:11Z | "Just now", "Yesterday", "Tuesday", then a date. Bookings, payments and deadlines always show the exact date and time |
+| A letter on a gradient square as the app icon | One simple picture from what the app is about, still clear at the smallest size |
+
+Check these as well: text starts at the left, all icons come from one set, every section heading has the same space above it, and every button visibly reacts to a press.
+
+**Short titles and labels must still survive large text.** Turn the phone's text size up. Titles then wrap to two lines, and nothing gets cut off.
+
+**In a native app,** use the platform's own parts for the status bar, keyboard, grouped settings and press feedback: safe areas and `Form` in SwiftUI, insets and `ListItem` in Compose, safe-area and keyboard-avoiding views in React Native. They follow the phone's settings for free.
+
+**On the web, two of these have changed:**
+
+- **Status bar.** Safari on iOS 26 and later ignores `theme-color` and takes the colour from the page: the `body` background, or a fixed bar at the edge. So give both a solid background. Keep `theme-color` for Android and for sites installed on the home screen.
+- **Keyboard.** `interactive-widget=resizes-content` in the viewport tag moves a fixed button above the keyboard in Chrome on Android. Safari does not support it, so measure the space there. Better still, avoid a fixed button on forms: placed after the last field, it scrolls and needs no code.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+```
+
+```css
+html, body { background: var(--surface); }
+.actions { position: fixed; inset-inline: 0; bottom: 0; translate: 0 calc(var(--keyboard, 0px) * -1); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); background: var(--surface); }
+
+.person { display: flex; align-items: center; gap: 12px; }
+.person__name { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.person > img, .person > button { flex: none; }
+
+.thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; } /* add object-position when the subject is off-centre */
+```
+
+```js
+const view = window.visualViewport;
+function liftAboveKeyboard() {
+  if (view.scale > 1.01) return; // pinch zoom, not a keyboard
+  const hidden = Math.max(0, innerHeight - view.height - view.offsetTop);
+  document.documentElement.style.setProperty('--keyboard', `${hidden}px`);
+}
+view?.addEventListener('resize', liftAboveKeyboard);
+view?.addEventListener('scroll', liftAboveKeyboard);
+
+// Put the exact time in <time datetime="…" title="…"> around the result
+function when(date, now = new Date(), locale) {
+  const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((midnight(now) - midnight(date)) / 864e5), minutes = Math.floor((now - date) / 6e4);
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  const show = options => new Intl.DateTimeFormat(locale, options).format(date);
+  if (minutes >= 0 && minutes < 60) return minutes ? relative.format(-minutes, 'minute') : relative.format(0, 'second');
+  if (days === 0) return show({ hour: 'numeric', minute: '2-digit' });
+  if (Math.abs(days) === 1) return relative.format(-days, 'day');
+  if (days > 1 && days < 7) return show({ weekday: 'long' });
+  return show({ day: 'numeric', month: 'short', year: date.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+}
+```
+
+Test the keyboard on a real iPhone and a real Android phone. A desktop browser's phone view has no keyboard, so it proves nothing here.
 
 ## Find the idea
 
