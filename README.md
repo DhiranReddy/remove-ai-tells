@@ -13,7 +13,7 @@
 
 <p align="center">
   <img alt="Claude skill" src="https://img.shields.io/badge/Claude-Skill-D97757">
-  <img alt="Tells: 19" src="https://img.shields.io/badge/Tells-19-0a5c36">
+  <img alt="Tells: 28" src="https://img.shields.io/badge/Tells-28-0a5c36">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-000">
 </p>
 
@@ -50,6 +50,7 @@ The landing page of [Atlas](https://atlas.dhiranreddy.cyou), my app for asking q
 | **Decoration** | Sparkles, pulsing dots, pills, arrows, glows, side bars |
 | **Layout** | Three icon cards, everything in a card, numbered sections |
 | **Type, colour, motion** | Default cream, one italic word, the fashionable serif, fade on scroll |
+| **Dashboards and app screens** | Uneven gaps, floating cards, boxed icons, repeated numbers, default charts, and the order to fix them in |
 | **Rebuild** | Finding the idea, and a product hero that fits phones and wide screens |
 
 ## Install
@@ -74,6 +75,7 @@ Ask in plain words:
 
 - "This looks like ChatGPT made it, fix it"
 - "Audit my landing page for AI slop, but do not change anything"
+- "My dashboard looks vibe-coded, clean it up"
 - "Give this product page a premium hero"
 
 ## Limits

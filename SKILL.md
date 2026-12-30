@@ -1,6 +1,6 @@
 ---
 name: remove-ai-tells
-description: Find and replace the design habits that make a page look AI-generated, then rebuild its hero with a clear idea. Use for "looks like ChatGPT made it", AI slop, generic landing pages or a premium hero.
+description: Find and replace the design habits that make a page, dashboard or app screen look AI-generated. Use for "looks like ChatGPT made it", AI slop, a vibe-coded dashboard, generic landing pages or a premium hero.
 ---
 
 # Remove AI tells
@@ -12,7 +12,7 @@ For small faults in a design that should stay as it is, use a polish pass instea
 ## Workflow
 
 1. **Look at the rendered page** at phone and desktop width, and read the code. Note the brand, the audience, and what the page must get people to do.
-2. **Audit** against the list below. For each tell found, decide: keep, change or remove. Keep it if you can say what it does for this page. "It looks nice" is not a reason.
+2. **Audit** against the list below. For a dashboard or app screen, use its own section further down as well. For each tell found, decide: keep, change or remove. Keep it if you can say what it does for this page. "It looks nice" is not a reason.
 3. **Judge the cluster, not single items.** One or two tells mean nothing. Six or more in one screen is why the page feels generated.
 4. **Find the idea** (see below) before changing anything visual.
 5. **Change** the page through its own design tokens and components. Keep facts, prices, links and working features the same.
@@ -64,6 +64,55 @@ A quick search finds the obvious ones, and the eye must find the rest:
 ```bash
 grep -rnE "Sparkles|✨|animate-(pulse|ping)|Instrument_?\+?Serif|blur-(2xl|3xl)|border-l-(2|4|8)|whileInView|data-aos|#F4F1EA" --include=*.{tsx,jsx,ts,js,vue,svelte,html,css} . --exclude-dir={node_modules,dist,.next}
 ```
+
+## Dashboards and app screens
+
+People come back to these every day to get something done, so the aim is calm and quick to read, not memorable. Skip the big idea and the hero. Ask instead: **what question does someone open this screen to answer?** That answer gets the most room.
+
+| Tell | Instead |
+|---|---|
+| Gaps that nearly match: 26, 31, 34, 41 px | A few steps from one scale, such as 8, 16, 24 and 32. The same kind of gap gets the same step everywhere |
+| White cards with shadows floating on grey | One surface with thin lines. Keep shadows for things that really float, such as menus |
+| A row of small separate stat cards | One strip with dividers, if the numbers belong together |
+| A grey box behind every icon, and a pill around every count | The bare icon, and a plain number aligned to the right |
+| The same thin outline icons everywhere, picked by habit | One family, each icon chosen for its meaning. Fill the active one |
+| Sidebar items that start at slightly different places | One left edge per level. Child items sit under the parent's label, joined by a thin line if the tree is deep |
+| Everything in the same grey | Dark for names and numbers, lighter for details. Colour only where it carries a meaning |
+| The same number shown twice, such as "2", a bar and a ring | One of them. Use the space for what people act on: who has it, when it is due |
+| A bar chart and a donut because dashboards have them | A chart that answers the question, with the main figure written large above it. If four numbers say it, write four numbers |
+
+**Work in this order**, because each step shows up faults in the next: remove what nobody uses, then gaps, surfaces and corners, left edges, icons, text, and charts last. Look at the screen after each one.
+
+To list the gaps instead of guessing, run this in the page. Many values within a few pixels of each other are the fault:
+
+```js
+const n = {};
+document.querySelectorAll('body *').forEach(e => {
+  const s = getComputedStyle(e);
+  ['rowGap', 'columnGap', 'paddingTop', 'paddingLeft', 'marginTop', 'marginBottom'].forEach(k => {
+    const v = parseFloat(s[k]); if (v > 0) n[v] = (n[v] || 0) + 1;
+  });
+});
+console.table(Object.entries(n).map(([px, uses]) => ({ px: +px, uses })).sort((a, b) => a.px - b.px));
+```
+
+A strip that wraps on a phone without leaving holes:
+
+```css
+.stats { display: flex; flex-wrap: wrap; gap: 1px; overflow: clip; border: 1px solid var(--line); border-radius: 12px; background: var(--line); }
+.stats > * { flex: 1 1 180px; padding: 16px; background: var(--surface); }
+```
+
+Use a solid colour for `--line` here, since a see-through one looks darker where it overlaps.
+
+**Where a tidy-up goes wrong**
+- **Hiding labels to look clean.** A column of bare icons makes people guess. Keep the words, or let people collapse the column themselves. Bare icons still need an accessible name and a tooltip.
+- **Decorating again.** A different bright colour on every menu icon, dot patterns and coloured corner icons are new tells replacing old ones.
+- **Trend arrows on things that are not trends.** "2 due today" with a green upward arrow says something false. Green should mean good, not just up.
+- **Swapping in a nicer chart with new data.** Only show figures the app really has. If a better chart needs data that is not collected, say so and keep the old one.
+- **Losing the main action.** If "New item" is what people do most, it stays the strongest button on the screen.
+- **Stopping at the look.** Even gaps do not fix a screen that is hard to use. Do the main task yourself before and after, and check empty, loading, error and very long content.
+- **New typing mistakes.** Compare every label with the original.
 
 ## Find the idea
 
